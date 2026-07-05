@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React,{useState,useMemo} from "react";
 import ProductCard from "./ProductCard";
 import SearchBox from "./SearchBox";
 import Dropdown from "./Dropdown";
@@ -8,6 +8,29 @@ export default function ProductListings({ products }) {
 
   const [searchText, setSearchText] = useState("");
   const [sortValue, setSortValue] = useState("Popularity");
+  const filteredAndSortedProducts = useMemo(() => {
+    if(!Array.isArray(products)){
+      return [];
+    }
+   let  filteredAndSortedProducts=  products.filter((product) =>
+    product.name.toLowerCase().includes(searchText.toLowerCase()) ||
+    product.description.toLowerCase().includes(searchText.toLowerCase())
+);
+return filteredAndSortedProducts.slice().sort((a, b) => {
+  switch (sortValue) {
+    case "Price: Low to High":
+      return a.price - b.price;
+    case "Price: High to Low":
+      return b.price - a.price;
+    case "Newest Arrivals":
+      return b.dateAdded - a.dateAdded;
+    case "Popularity":
+      return b.popularity - a.popularity;
+    default:
+      return 0;
+  }
+});
+  }, [products, searchText, sortValue]);
 
   const handleInputChange = (inputSearch) => {
     setSearchText(inputSearch);
@@ -16,29 +39,6 @@ export default function ProductListings({ products }) {
   function handleSortChange(sortType) {
     setSortValue(sortType);
   } 
-  
-
-  let filteredAndSortedProducts = Array.isArray(products) ? products.filter((product) =>
-    product.name.toLowerCase().includes(searchText.toLowerCase()) ||
-    product.description.toLowerCase().includes(searchText.toLowerCase())
-  ) : [];
- 
-  switch (sortValue) {
-    case "Price: Low to High":
-      filteredAndSortedProducts.sort((a, b) => a.price - b.price);
-      break;
-    case "Price: High to Low":
-      filteredAndSortedProducts.sort((a, b) => b.price - a.price);
-      break;
-    case "Newest Arrivals":
-      filteredAndSortedProducts.sort((a, b) => b.dateAdded - a.dateAdded);
-      break;
-    case "Popularity":
-      filteredAndSortedProducts.sort((a, b) => b.popularity - a.popularity);
-      break;
-    default:
-      break;
-  }
 
   return (
     <div className="product-listings-container">
@@ -50,7 +50,7 @@ export default function ProductListings({ products }) {
         handleSearch={(value) => {handleInputChange(value)}}/>  
 
         <Dropdown label="Sort by" options={sortOptions} 
-        value={sortValue} handleSort={(value)=>{handleSortChange(value)}}/>  
+        selectedValue={sortValue} handleSort={(value)=>{handleSortChange(value)}}/>  
       </div>
 
       <div className="product-listings-grid">
