@@ -18,7 +18,7 @@ console.log("Base URL:", import.meta.env.VITE_API_BASE_URL);// Need to check if 
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const response = await apiClient.get("/products"); // Axios GET Request
+      const response = await apiClient.get("http://localhost:9091/api/v1/products"); // Axios GET Request
       console.log("Fetched products:", response.data); // Log the fetched data for debugging
       setProducts(response.data); // Update products state with fetched data
     } catch (error) {

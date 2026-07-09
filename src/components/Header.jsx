@@ -1,40 +1,39 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faShoppingBasket, faTags } from "@fortawesome/free-solid-svg-icons";
-
 export default function Header() {
   return (
     <header className="header">
       <div className="container">
-        <a href="/" className="link">
+        <Link to="/" className="link">
           <FontAwesomeIcon icon={faTags} className="fa-icon" />
           <span className="brand-title">Eazy Stickers</span>
-        </a>
+        </Link>
         <nav className="nav">
           <ul>
             <li>
-              <a href="/" className="nav-link">
+              <Link to="/home" className="nav-link">
                 Home
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/about" className="nav-link">
+              <Link to="/about" className="nav-link">
                 About
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/contact" className="nav-link">
+              <Link to="/contact" className="nav-link">
                 Contact
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/login" className="nav-link">
+              <Link to="/login" className="nav-link">
                 Login
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/cart" className="nav-link">
+              <Link to="/cart" className="nav-link">
                 <FontAwesomeIcon icon={faShoppingBasket} />
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>
