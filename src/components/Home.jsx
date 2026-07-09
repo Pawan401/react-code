@@ -8,7 +8,7 @@ export default function Home() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-
+console.log("Base URL:", import.meta.env.VITE_API_BASE_URL);// Need to check if the base URL is correctly set in the environment variables. 
   // Run once when the component mounts
   // Mounting is the process of creating and adding the component into DOM
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function Home() {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const response = await apiClient.get("http://localhost:9091/api/v1/products"); // Axios GET Request
+      const response = await apiClient.get("/products"); // Axios GET Request
       console.log("Fetched products:", response.data); // Log the fetched data for debugging
       setProducts(response.data); // Update products state with fetched data
     } catch (error) {
