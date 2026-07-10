@@ -9,12 +9,12 @@ import Login from "./components/Login.jsx";
 import Cart from "./components/Cart.jsx";
 import Home from './components/Home.jsx'
 import ErrorPage from './components/ErrorPage.jsx'
-
+import {productsLoader} from './components/Home.jsx'
 // sencond way routing and preferable it in complex application or real application
 const routes = createRoutesFromElements(
   <Route path="/" element={<App />} errorElement={<ErrorPage />}>
-    <Route index element={<Home />} />
-    <Route path="home" element={<Home />} />
+    <Route index element={<Home />} loader={productsLoader} />
+    <Route path="home" element={<Home />} loader={productsLoader}/>
     <Route path="about" element={<About />} />
     <Route path="contact" element={<Contact />} />
     <Route path="login" element={<Login />} />
