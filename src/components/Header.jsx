@@ -1,5 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faShoppingBasket, faTags } from "@fortawesome/free-solid-svg-icons";
+import { Link ,NavLink} from "react-router-dom";
 export default function Header() {
   return (
     <header className="header">
@@ -11,24 +12,25 @@ export default function Header() {
         <nav className="nav">
           <ul>
             <li>
-              <Link to="/home" className="nav-link">
+              <NavLink to="/home" className={({ isActive }) => (isActive ? "underline nav-link" : "nav-link")}
+              >
                 Home
-              </Link>
+              </NavLink>
             </li>
             <li>
-              <Link to="/about" className="nav-link">
+              <NavLink to="/about" className={({ isActive }) => (isActive ? "nav-link underline" : "nav-link")}>
                 About
-              </Link>
+              </NavLink>
             </li>
             <li>
-              <Link to="/contact" className="nav-link">
+              <NavLink to="/contact" className={({ isActive }) => (isActive ? "nav-link underline" : "nav-link")}>
                 Contact
-              </Link>
+              </NavLink>
             </li>
             <li>
-              <Link to="/login" className="nav-link">
+              <NavLink to="/login" className={({ isActive }) => (isActive ? "nav-link underline" : "nav-link")}>
                 Login
-              </Link>
+              </NavLink>
             </li>
             <li>
               <Link to="/cart" className="nav-link">

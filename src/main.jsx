@@ -8,10 +8,12 @@ import Contact from "./components/Contact";
 import Login from "./components/Login.jsx";
 import Cart from "./components/Cart.jsx";
 import Home from './components/Home.jsx'
+import ErrorPage from './components/ErrorPage.jsx'
 const appRouter = createBrowserRouter([
   {
     path: "/",
     element: <App />,
+    errorElement: <ErrorPage/>,
     children: [
       {
         index: true,
