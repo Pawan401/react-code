@@ -2,10 +2,15 @@ import PageHeading from "./PageHeading";
 import ProductListings from "./ProductListings";
 import apiClient from "../api/apiClient";
 import { useState, useEffect } from "react";
-import { useLoaderData } from "react-router-dom";
+import { useLoaderData,useLocation } from "react-router-dom";
 
 export default function Home() {
   const products= useLoaderData();
+  const location = useLocation();//we can use this hook to access the location object and retrieve the state passed from the Cart component.  
+  const username = location.state;
+  const pathname = location.pathname;
+  console.log("Location state:", location.state); // Log the location state for debugging
+
   return (
     <div className="max-w-[1152px] mx-auto px-6 py-8">
       <PageHeading title="Explore Eazy Stickers!">

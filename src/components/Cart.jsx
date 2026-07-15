@@ -5,10 +5,10 @@ import { useNavigate } from "react-router-dom";
 import emptyCartImage from "../assets/util/emptycart.png";
 
 export default function Cart() {
-  const navigation = useNavigate();
+  const navigation = useNavigate();// Use the useNavigate hook to programmatically navigate to the Home page and pass state.
 
   const handleClick = () => {
-    navigation("/home", { state: { username: "madan" } });
+    navigation("/home", { state: { username: "Pawan" } });
   };
 
   return (
